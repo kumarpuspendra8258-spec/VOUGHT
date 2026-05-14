@@ -1,0 +1,327 @@
+import { useState, useEffect } from 'react'
+
+export default function VOGHT() {
+  const [products, setProducts] = useState([])
+  const [searchTerm, setSearchTerm] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [filteredProducts, setFilteredProducts] = useState([])
+
+  // Initial products data
+  const initialProducts = [
+    {
+      id: 1,
+      name: 'Wireless Headphones Pro',
+      price: '₹899',
+      oldPrice: '₹1999',
+      store: 'Amazon',
+      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=500&auto=format&fit=crop',
+      rating: 4.8,
+      reviews: 1247
+    },
+    {
+      id: 2,
+      name: 'Premium Sports Sneakers',
+      price: '₹1299',
+      oldPrice: '₹3499',
+      store: 'Meesho',
+      image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=500&auto=format&fit=crop',
+      rating: 4.6,
+      reviews: 892
+    },
+    {
+      id: 3,
+      name: 'Smart Watch Ultra',
+      price: '₹1499',
+      oldPrice: '₹3999',
+      store: 'Shopsy',
+      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=500&auto=format&fit=crop',
+      rating: 4.9,
+      reviews: 2156
+    },
+    {
+      id: 4,
+      name: 'RGB Gaming Keyboard',
+      price: '₹999',
+      oldPrice: '₹2599',
+      store: 'Etsy',
+      image: 'https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?q=80&w=500&auto=format&fit=crop',
+      rating: 4.7,
+      reviews: 673
+    },
+    {
+      id: 5,
+      name: 'Luxury Oversized Hoodie',
+      price: '₹799',
+      oldPrice: '₹1899',
+      store: 'Amazon',
+      image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=500&auto=format&fit=crop',
+      rating: 4.5,
+      reviews: 1567
+    },
+    {
+      id: 6,
+      name: 'DSLR Camera Pro',
+      price: '₹24999',
+      oldPrice: '₹39999',
+      store: 'Flipkart',
+      image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=500&auto=format&fit=crop',
+      rating: 4.9,
+      reviews: 342
+    }
+  ]
+
+  useEffect(() => {
+    setProducts(initialProducts)
+    setFilteredProducts(initialProducts)
+  }, [])
+
+  // Search functionality
+  useEffect(() => {
+    if (searchTerm === '') {
+      setFilteredProducts(products)
+    } else {
+      const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        product.store.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+      setFilteredProducts(filtered)
+    }
+  }, [searchTerm, products])
+
+  const handleSearch = (e) => {
+    e.preventDefault()
+    setLoading(true)
+    setTimeout(() => {
+      setLoading(false)
+    }, 1000)
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-black via-zinc-900 to-neutral-950 text-white font-sans">
+      {/* Enhanced Navbar */}
+      <nav className="flex items-center justify-between px-4 md:px-8 py-4 border-b border-white/10 backdrop-blur-xl sticky top-0 z-50 bg-black/50">
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 bg-yellow-400 rounded-2xl flex items-center justify-center">
+            <span className="text-2xl font-black">V</span>
+          </div>
+          <div>
+            <h1 className="text-2xl md:text-3xl font-black tracking-widest text-yellow-400">VOGHT</h1>
+            <p className="text-xs md:text-sm text-zinc-400">Lowest Price Multi Store Platform</p>
+          </div>
+        </div>
+
+        <div className="hidden md:flex items-center gap-8 text-sm text-zinc-300">
+          <a href="#trending" className="hover:text-yellow-400 transition">Trending</a>
+          <a href="#fashion" className="hover:text-yellow-400 transition">Fashion</a>
+          <a href="#electronics" className="hover:text-yellow-400 transition">Electronics</a>
+          <a href="#deals" className="hover:text-yellow-400 transition">Deals</a>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <button className="p-2 hover:bg-white/10 rounded-xl transition">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 7.5M7 13l-1.5 7.5M17 13l.5 7.5m0 0L19 13m-2 8l1.5-7.5" />
+            </svg>
+          </button>
+          <button className="px-6 py-2 rounded-2xl bg-yellow-400 text-black font-bold hover:scale-105 transition-all">
+            Sign In
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="px-4 md:px-16 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div className="inline-block px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-400/20 text-yellow-300 text-sm mb-6">
+            🌟 Public Shopping Website
+          </div>
+
+          <h2 className="text-5xl md:text-7xl font-black leading-tight mb-6">
+            Find Every <span className="text-yellow-400 bg-yellow-400/20 px-3 py-1 rounded-2xl">Trending Product</span><br/>
+            At <span className="text-6xl md:text-8xl">Lowest Price</span>
+          </h2>
+
+          <p className="mt-6 text-zinc-400 text-lg max-w-xl leading-relaxed">
+            Search products from <strong>Amazon, Meesho, Shopsy, Etsy, Flipkart</strong> and many more stores in one place with ultra-modern shopping experience.
+          </p>
+
+          {/* Search Form */}
+          <form onSubmit={handleSearch} className="mt-12 flex flex-col lg:flex-row gap-4">
+            <input
+              type="text"
+              placeholder="🔍 Search products, brands, stores..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="flex-1 px-6 py-5 rounded-3xl bg-white/10 border-2 border-white/10 outline-none focus:border-yellow-400 text-white placeholder-zinc-400 text-lg backdrop-blur-xl"
+            />
+            <button 
+              type="submit" 
+              disabled={loading}
+              className="px-10 py-5 rounded-3xl bg-gradient-to-r from-yellow-400 to-yellow-500 text-black font-bold text-lg hover:scale-105 transition-all duration-300 shadow-2xl shadow-yellow-400/30 disabled:opacity-50"
+            >
+              {loading ? 'Searching...' : 'Search'}
+            </button>
+          </form>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <button className="px-6 py-4 rounded-2xl bg-white/10 border border-white/10 hover:bg-white/20 transition-all backdrop-blur-xl flex items-center gap-2">
+              📷 Search By Photo
+            </button>
+            <button className="px-6 py-4 rounded-2xl bg-white/10 border border-white/10 hover:bg-white/20 transition-all backdrop-blur-xl flex items-center gap-2">
+              🔥 Lowest Deals
+            </button>
+          </div>
+        </div>
+
+        <div className="relative">
+          <div className="absolute -inset-4 bg-gradient-to-r from-yellow-400/20 to-yellow-500/20 blur-3xl rounded-full animate-pulse"></div>
+          <div className="relative bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[40px] p-8 shadow-2xl overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=800&auto=format&fit=crop"
+              alt="Ultra Shopping Experience"
+              className="w-full h-[500px] md:h-[600px] object-cover rounded-3xl"
+            />
+            <div className="absolute bottom-8 left-8 right-8 bg-black/80 backdrop-blur-xl rounded-3xl p-6 border border-white/20">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-black text-2xl md:text-3xl">Ultra Shopping Experience</h3>
+                  <p className="text-zinc-400 text-lg mt-2">Compare prices instantly across 50+ stores</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-yellow-400 font-black text-3xl md:text-4xl">70% OFF</p>
+                  <p className="text-zinc-500 text-lg">Today Deals</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trending Products */}
+      <section id="trending" className="px-4 md:px-16 py-20">
+        <div className="flex items-center justify-between mb-16">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-black mb-2">🔥 Trending Products</h2>
+            <p className="text-zinc-400 text-lg">Best deals from top stores</p>
+          </div>
+          <a href="#view-all" className="px-8 py-4 rounded-2xl bg-yellow-400 text-black font-bold hover:scale-105 transition-all shadow-xl shadow-yellow-400/30">
+            View All
+          </a>
+        </div>
+
+        {filteredProducts.length === 0 ? (
+          <div className="text-center py-20">
+            <div className="w-24 h-24 mx-auto mb-6 bg-white/10 rounded-2xl flex items-center justify-center">
+              <svg className="w-12 h-12 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 className="text-2xl font-bold mb-2">No products found</h3>
+            <p className="text-zinc-500">Try searching for something else</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8">
+            {filteredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Stores Section */}
+      <section className="px-4 md:px-16 py-24">
+        <div className="bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-500 rounded-[50px] p-12 md:p-20 text-black text-center shadow-2xl">
+          <h2 className="text-5xl md:text-6xl font-black mb-6">🛒 Search Across 50+ Stores</h2>
+          <p className="text-xl md:text-2xl max-w-4xl mx-auto mb-12 leading-relaxed">
+            Amazon, Meesho, Etsy, Flipkart, Myntra, Shopsy and many more integrated in one platform.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            {['Amazon', 'Meesho', 'Shopsy', 'Etsy', 'Flipkart', 'Myntra', 'Ajio', 'Nykaa'].map((store) => (
+              <span key={store} className="bg-black/80 text-white px-6 py-4 rounded-2xl font-bold text-lg hover:scale-105 transition-all backdrop-blur-xl shadow-lg">
+                {store}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 px-4 md:px-16 py-16 text-center text-zinc-500 space-y-6">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 bg-yellow-400 rounded-2xl flex items-center justify-center">
+              <span className="text-2xl font-black">V</span>
+            </div>
+            <div>
+              <h3 className="text-2xl font-black text-white">VOGHT</h3>
+              <p className="text-sm">Lowest Price Multi Store Platform</p>
+            </div>
+          </div>
+          
+          <div className="flex flex-wrap gap-6 text-sm justify-center md:justify-end">
+            <a href="#" className="hover:text-yellow-400 transition">About</a>
+            <a href="#" className="hover:text-yellow-400 transition">Privacy</a>
+            <a href="#" className="hover:text-yellow-400 transition">Terms</a>
+            <a href="#" className="hover:text-yellow-400 transition">Contact</a>
+          </div>
+        </div>
+        
+        <div>
+          <p>© 2026 VOGHT — Premium Multi Store Shopping Platform. All rights reserved.</p>
+          <p className="text-xs mt-2">Prices may vary. Images for representation only.</p>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+// Reusable Product Card Component
+function ProductCard({ product }) {
+  return (
+    <a href="#" className="group bg-white/5 border border-white/10 rounded-[30px] overflow-hidden hover:-translate-y-3 hover:bg-white/10 transition-all duration-500 shadow-xl hover:shadow-2xl">
+      <div className="overflow-hidden h-80">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          loading="lazy"
+        />
+      </div>
+
+      <div className="p-8">
+        <div className="flex items-center justify-between mb-4">
+          <span className="px-4 py-2 bg-gradient-to-r from-yellow-400 to-yellow-500 text-black text-xs font-bold rounded-full shadow-lg">
+            {product.store}
+          </span>
+          <span className="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-semibold">
+            Best Price
+          </span>
+        </div>
+
+        <h3 className="text-xl md:text-2xl font-black group-hover:text-yellow-400 transition mb-4 line-clamp-2">
+          {product.name}
+        </h3>
+
+        <div className="flex items-center gap-4 mb-6">
+          <div className="flex items-center gap-1 text-yellow-400">
+            <span className="text-3xl font-black">{product.price}</span>
+            <span className="text-sm font-medium">MRP</span>
+          </div>
+          <span className="text-2xl line-through text-zinc-500 font-medium">{product.oldPrice}</span>
+        </div>
+
+        <div className="flex items-center gap-2 text-sm text-zinc-400 mb-6">
+          <div className="flex items-center gap-1">
+            <span>★</span><span>{product.rating}</span>
+          </div>
+          <span>({product.reviews.toLocaleString()} reviews)</span>
+        </div>
+
+        <button className="w-full py-5 rounded-2xl bg-gradient-to-r from-yellow-400 to-yellow-500 text-black font-bold text-lg hover:scale-105 transition-all duration-300 shadow-2xl shadow-yellow-400/30 group-hover:shadow-yellow-400/50">
+          🛒 Buy Now
+        </button>
+      </div>
+    </a>
+  )
+}
